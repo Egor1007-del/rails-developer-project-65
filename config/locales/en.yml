@@ -87,7 +87,6 @@ en:
       index:
         title: "Bulletins"
         empty: "No bulletins yet"
-        ago: "%{time} ago"
         search_by_title: "Search by bulletin title"
         all_categories: "Select category"
         search: "Search"

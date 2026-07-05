@@ -53,6 +53,8 @@ gem "simple_form"
 gem "pundit"
 gem "aasm"
 
+gem "rails-i18n"
+
 gem "active_storage_validations"
 
 gem "ransack"

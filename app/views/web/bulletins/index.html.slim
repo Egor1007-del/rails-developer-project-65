@@ -36,7 +36,7 @@
                 .card-body
                   h5.card-title
                     = link_to bulletin.title, bulletin_path(bulletin)
-                  p.text-muted.mb-0 = t(".ago", time: time_ago_in_words(bulletin.created_at))
+                  p.text-muted.mb-0 = distance_of_time_in_words_to_now(bulletin.created_at)
       - else
         p = t(".empty")
       .mt-4.d-flex.justify-content-center
