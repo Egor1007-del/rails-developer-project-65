@@ -5,21 +5,24 @@
         = t(".title")
       hr
 
-      = search_form_for(@q, url: root_path, method: :get) do |f|
+      = simple_form_for :q, url: root_path, method: :get do |f|
           .row.mb-3
             .col-md-6
-              = f.search_field :title_cont,
-                                    class: "form-control",
-                                    placeholder: t(".search_by_title")
+              = f.input :title_cont,
+                        label: false,
+                        required: false,
+                        input_html: { placeholder: t(".search_by_title") }
             .col-md-3
-              = f.collection_select(:category_id_eq,
-                                    Category.order(:name),
-                                    :id,
-                                    :name,
-                                    { include_blank: t(".all_categories") },
-                                    class: "form-select")
+              = f.input :category_id_eq,
+                        as: :select,
+                        collection: Category.order(:name),
+                        label_method: :name,
+                        value_method: :id,
+                        label: false,
+                        required: false,
+                        include_blank: t(".all_categories")
             .col-md-3
-              = f.submit t(".search"), class: "btn btn-primary"
+              = f.button :submit, t(".search"), class: "btn btn-primary"
               =< link_to t(".reset"), root_path, class: "btn btn-outline-primary"
 
       - if @bulletins.any?
