@@ -23,6 +23,17 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
+  test "github callback uses nickname when name is blank" do
+    assert_difference("User.count") do
+      sign_in_with_github(email: "new-user@example.com", name: "", nickname: "github-user")
+    end
+
+    user = User.find_by!(email: "new-user@example.com")
+
+    assert_redirected_to root_path
+    assert_equal "github-user", user.name
+  end
+
   test "github callback without name keeps existing user name" do
     user = users(:admin)
 

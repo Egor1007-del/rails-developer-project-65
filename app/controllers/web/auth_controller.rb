@@ -11,7 +11,8 @@ module Web
       end
 
       user = User.find_or_initialize_by(email: email)
-      user.name = auth.info[:name] if user.new_record? || auth.info[:name].present?
+      auth_name = auth.info[:name].presence || auth.info[:nickname]
+      user.name = auth_name if user.new_record? || auth_name.present?
 
       if user.save
         session[:user_id] = user.id

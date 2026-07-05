@@ -18,13 +18,15 @@ if Rails.env.test?
 
     email = params["email"].presence || mock_auth.info.email.presence || "user@test.com"
     name = params["name"].presence || mock_auth.info.name.presence || User.find_by(email: email)&.name
+    nickname = params["nickname"].presence || mock_auth.info.nickname.presence
 
     env["omniauth.auth"] = OmniAuth::AuthHash.new(
       provider: "github",
       uid: email,
       info: {
         email: email,
-        name: name
+        name: name,
+        nickname: nickname
       },
       extra: {
         admin: params["admin"] == "true"

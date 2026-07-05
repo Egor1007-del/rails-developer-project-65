@@ -18,13 +18,14 @@ class ActionDispatch::IntegrationTest
     follow_redirect!
   end
 
-  def sign_in_with_github(email:, name: nil)
+  def sign_in_with_github(email:, name: nil, nickname: nil)
     OmniAuth.config.mock_auth[:github] = OmniAuth::AuthHash.new(
       provider: "github",
       uid: email.to_s,
       info: {
         email: email,
-        name: name
+        name: name,
+        nickname: nickname
       },
       extra: { admin: false }
     )
