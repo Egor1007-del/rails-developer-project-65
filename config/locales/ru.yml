@@ -163,6 +163,12 @@ ru:
         category: "Категория"
         category_id: "Категория"
         image: "Изображение"
+        state:
+          draft: "Черновик"
+          under_moderation: "На модерации"
+          published: "Опубликовано"
+          rejected: "Отклонено"
+          archived: "В архиве"
       category:
         name: "Название"
       user:

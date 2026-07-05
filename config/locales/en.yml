@@ -162,6 +162,12 @@ en:
         category: "Category"
         category_id: "Category"
         image: "Image"
+        state:
+          draft: "Draft"
+          under_moderation: "Under moderation"
+          published: "Published"
+          rejected: "Rejected"
+          archived: "Archived"
       category:
         name: "Name"
       user:

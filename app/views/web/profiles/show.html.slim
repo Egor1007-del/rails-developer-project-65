@@ -15,7 +15,9 @@
                 .col-md-2
                   = f.input :state_eq,
                             as: :select,
-                            collection: Bulletin.aasm.states.map { |state| [ t("bulletins.states.#{state.name}"), state.name ] },
+                            collection: Bulletin.aasm.states,
+                            label_method: :human_name,
+                            value_method: :name,
                             label: false,
                             required: false,
                             include_blank: t(".all_states")
@@ -36,7 +38,7 @@
             tr
               td = bulletin.title
               td = bulletin.category.name
-              td = t("bulletins.states.#{bulletin.state}")
+              td = bulletin.aasm.human_state
               td = t("web.bulletins.index.ago",
                       time: time_ago_in_words(bulletin.created_at))
               td
