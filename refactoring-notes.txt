@@ -1,0 +1,72 @@
+Refactoring notes
+=================
+
+Makefile
+--------
+- `make start` теперь запускает `bin/dev`.
+- `.PHONY` дополнен актуальными целями.
+- `db-setup` запускает `db:create db:migrate db:seed`.
+
+Локализация и тексты
+--------------------
+- Добавлены переводы `required` для `bulletin.category` и `bulletin.user`.
+- Для состояний бюллетеня добавлены AASM-compatible ключи локализации.
+- Во views используется `bulletin.aasm.human_state`.
+- Подключен `rails-i18n`.
+- `time_ago_in_words` заменен на `distance_of_time_in_words_to_now`.
+
+Изображения бюллетеней
+----------------------
+- Добавлен `active_storage_validations`.
+- Кастомная проверка размера изображения заменена на декларативные validations Active Storage.
+- Добавлены тесты наличия, типа и размера изображения.
+
+Auth и OmniAuth
+---------------
+- Тестовый helper входа через GitHub вынесен в `sign_in_with_github`.
+- Добавлен named route `auth_request_path` для POST `/auth/:provider`.
+- Кнопка входа использует route helper вместо строкового пути.
+- Из production controller убрана test-only логика.
+- Имя пользователя берется из `auth.info[:name]`, с fallback на GitHub `nickname`.
+- При повторном входе существующее имя пользователя не затирается пустым значением.
+
+Контроллеры и авторизация
+------------------------
+- Общая auth-логика вынесена в `AuthManagement` concern.
+- `Web::ApplicationController` подключает `AuthManagement` и `Pundit::Authorization`.
+- Root `ApplicationController` оставлен пустым.
+- `root` перенесен на `bulletins#index`.
+- `Web::HomeController` удален.
+
+Pundit
+------
+- Создан `BulletinPolicy`.
+- Проверки `show?`, `edit?`, `update?` перенесены из контроллера в policy.
+- `BulletinsController#show/edit/update` используют `authorize @bulletin`.
+- Поиск бюллетеней для edit/update идет через `Bulletin.find`, а ownership проверяется policy.
+- Добавлены policy tests.
+
+Админка
+-------
+- `AdminPolicy` удален.
+- Доступ в админку проверяется через `require_admin!` в `Web::Admin::ApplicationController`.
+- Добавлен отдельный layout `app/views/layouts/web/admin/application.html.slim`.
+- Sidebar админки теперь рендерится один раз в admin layout.
+- Admin views очищены от повторяющихся `.container/.row/sidebar` wrapper.
+- Основной layout поддерживает nested layout через `content_for?(:content) ? yield(:content) : yield`.
+
+Формы поиска
+------------
+- Ransack forms переведены с `search_form_for` на `simple_form_for :q`.
+- Старые helpers `search_field`, `select`, `collection_select` в этих формах заменены на simple_form inputs.
+
+AASM
+----
+- Убран `skip_validation_on_save: true`.
+- Добавлены Active Storage fixtures для тестов переходов состояний.
+- Добавлен тест, что state transition запускает validations.
+
+Проверки
+--------
+- Admin tests: `23 runs, 61 assertions, 0 failures, 0 errors, 0 skips`.
+- Full test suite: `74 runs, 197 assertions, 0 failures, 0 errors, 0 skips`.

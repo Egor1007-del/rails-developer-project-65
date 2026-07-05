@@ -1,0 +1,10 @@
+- content_for :content do
+  .container.mt-3
+    .row
+      .col-md-2
+        = render "web/admin/shared/sidebar"
+
+      .col-md-10
+        = yield
+
+= render template: "layouts/application"

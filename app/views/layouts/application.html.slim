@@ -56,4 +56,4 @@ html
                   = t("layouts.shared.login")
     .container.mt-3
       = render "shared/flash"
-    = yield
+    = content_for?(:content) ? yield(:content) : yield
